@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jan Michael Villanueva — IT Support Specialist</title>
+  <meta name="description" content="Jan Michael Villanueva — entry-level IT Support / Helpdesk specialist based in the Philippines, open to remote work. Troubleshooting, Active Directory, end-user support.">
+  <meta property="og:title" content="Jan Michael Villanueva — IT Support Specialist">
+  <meta property="og:description" content="Recent IT graduate with hands-on helpdesk experience. Open to remote work.">
+  <meta property="og:image" content="profile.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334495E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Palette: #2C3E50 · #34495E · #7F8C8D · #BDC3C7 · #ECF0F1 */
+    :root {
+      --ink: #2C3E50;           /* darkest: headings, footer */
+      --accent: #34495E;        /* primary accent: buttons, links (9:1 on white) */
+      --accent-dark: #2C3E50;
+      --gray: #7F8C8D;          /* decorative lines/icons only (3.5:1 — not for small text) */
+      --silver: #BDC3C7;        /* borders, dividers */
+      --cloud: #ECF0F1;         /* soft backgrounds, tags */
+      --text: #2C3E50;
+      --body: #3D4F61;          /* body copy (8:1 on white) */
+      --muted: #5D6D7E;         /* secondary text (5.4:1 on white, 4.7:1 on cloud) */
+      --border: #DCE1E3;        /* silver, lightened for card edges */
+      --bg: #ffffff;
+      --bg-alt: #F4F6F7;
+      --radius: 14px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --shadow: 0 1px 2px rgba(44, 62, 80, .05), 0 4px 16px rgba(44, 62, 80, .06);
+      --shadow-hover: 0 2px 6px rgba(44, 62, 80, .08), 0 16px 32px rgba(44, 62, 80, .12);
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gray);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: 12px; top: -48px; z-index: 100;
+      background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px;
+      text-decoration: none; font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- NAVBAR ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: saturate(160%) blur(10px);
+      -webkit-backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: box-shadow .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
+    }
+    .nav.scrolled {
+      background: rgba(255, 255, 255, .95);
+      border-bottom-color: var(--border);
+      box-shadow: 0 4px 20px rgba(44, 62, 80, .06);
+    }
+    .nav-inner {
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-weight: 700; font-size: 1.05rem; color: var(--ink);
+      text-decoration: none; letter-spacing: -.01em;
+    }
+    .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      position: relative; display: block; padding: 8px 14px; border-radius: 8px;
+      color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem;
+      transition: color .2s var(--ease), background-color .2s var(--ease);
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--cloud); }
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px; border: 1px solid var(--silver); border-radius: 10px;
+      background: #fff; cursor: pointer; align-items: center; justify-content: center;
+      transition: background-color .2s var(--ease);
+    }
+    .nav-toggle:hover { background: var(--cloud); }
+    .nav-toggle svg { width: 22px; height: 22px; stroke: var(--ink); }
+    .nav-toggle .icon-close { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+    @media (max-width: 720px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute; left: 0; right: 0; top: var(--nav-h);
+        flex-direction: column; gap: 0;
+        background: #fff; border-bottom: 1px solid var(--border);
+        padding: 8px 16px 16px; box-shadow: 0 16px 28px rgba(44, 62, 80, .10);
+        /* slide-down instead of display toggle */
+        opacity: 0; visibility: hidden; transform: translateY(-8px);
+        transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
+      }
+      .nav-links.open {
+        opacity: 1; visibility: visible; transform: none;
+        transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s;
+      }
+      .nav-links a { padding: 14px 12px; font-size: 1rem; }
+      .nav-links a::after { left: 12px; right: auto; width: 24px; bottom: 8px; }
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 88px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--gray); border-radius: 2px; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; margin: 0; color: var(--ink); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+    .section-head p { color: var(--muted); margin: 10px 0 0; max-width: 60ch; }
+    @media (max-width: 720px) { section { padding: 64px 0; } }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; min-height: 44px;
+      font-weight: 600; font-size: .95rem; text-decoration: none;
+      border: 1.5px solid var(--accent);
+      transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease),
+                  transform .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform .25s var(--ease); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(44, 62, 80, .22); }
+    .btn-outline { background: #fff; color: var(--accent); }
+    .btn-outline:hover { background: var(--cloud); transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { padding: 8px 14px; min-height: 40px; font-size: .88rem; }
+    /* arrow icons nudge toward their target */
+    .project .btn:hover svg, .verify:hover svg { transform: translate(2px, -2px); }
+    .hero-actions .btn-primary:hover svg { transform: translateY(2px); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 80px 0 96px;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(127, 140, 141, .22) 1px, transparent 0) 0 0 / 22px 22px,
+        linear-gradient(180deg, #fff 0%, var(--bg-alt) 100%);
+    }
+    /* fade the dot grid out toward the bottom-left so it stays in the background */
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 75% 20%, transparent 0%, rgba(255,255,255,.65) 45%, var(--bg-alt) 90%);
+    }
+    .hero-inner {
+      position: relative;
+      display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center;
+    }
+    .photo-wrap { position: relative; }
+    .photo-wrap::before {
+      content: ""; position: absolute; inset: -10px; border-radius: 50%;
+      border: 1.5px dashed var(--silver);
+    }
+    .hero-photo {
+      position: relative;
+      width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 25%;
+      border: 6px solid #fff; box-shadow: 0 0 0 1px var(--border), var(--shadow-hover);
+      background: var(--cloud);
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); color: var(--body);
+      font-size: .85rem; font-weight: 500;
+    }
+    .tag .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #27AE60; }
+    .tag .dot::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%; background: #27AE60;
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+    @keyframes pulse {
+      0%   { transform: scale(1);   opacity: .55; }
+      70%  { transform: scale(2.6); opacity: 0; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); margin: 16px 0 6px; }
+    .hero .role { font-size: clamp(1.15rem, 2.4vw, 1.4rem); font-weight: 600; color: var(--accent); margin: 0 0 14px; }
+    .hero .intro { color: var(--muted); font-size: 1.08rem; max-width: 56ch; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 720px) {
+      .hero { padding: 48px 0 64px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 28px; text-align: center; justify-items: center; }
+      .hero-photo { width: 160px; height: 160px; }
+      .photo-wrap::before { inset: -8px; }
+      .hero .intro { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+    }
+
+    /* ---------- CARDS (shared) ---------- */
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--silver); }
+
+    /* ---------- EXPERIENCE TIMELINE ---------- */
+    .timeline { position: relative; padding-left: 36px; max-width: 820px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px;
+      width: 2px; background: linear-gradient(var(--silver), transparent);
+    }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -36px; top: 30px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; border: 5px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--bg-alt);
+    }
+    .exp-card { padding: 28px 32px; }
+    .exp-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
+    .exp-card h3 { font-size: 1.2rem; }
+    .exp-company { color: var(--muted); font-weight: 600; margin: 4px 0 0; }
+    .exp-dates {
+      font-size: .88rem; font-weight: 500; color: var(--body);
+      background: var(--cloud); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .exp-card ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .exp-card li { position: relative; padding-left: 26px; color: var(--body); }
+    .exp-card li::before {
+      content: ""; position: absolute; left: 2px; top: 9px;
+      width: 7px; height: 7px; border-radius: 2px; background: var(--gray); transform: rotate(45deg);
+    }
+    .exp-card ul.exp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+    .exp-card .exp-tools li { padding: 3px 10px; color: var(--accent); }
+    .exp-card .exp-tools li::before { content: none; }
+    @media (max-width: 720px) {
+      .timeline { padding-left: 28px; }
+      .timeline::before { left: 7px; }
+      .timeline-item::before { left: -28px; width: 16px; height: 16px; border-width: 4px; }
+      .exp-card { padding: 22px 20px; }
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .projects-grid {
+      display: grid; gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    }
+    .project { display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    .project-media { overflow: hidden; border-bottom: 1px solid var(--border); background: var(--cloud); }
+    .project-img {
+      aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover; object-position: top;
+      color: transparent; font-size: 0; /* hides alt text if the screenshot is missing; screen readers still read it */
+      background: var(--cloud);
+      transition: transform .6s var(--ease);
+    }
+    .project:hover .project-img { transform: scale(1.04); }
+    .project-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+    .project h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .project p { margin: 0 0 10px; color: var(--body); font-size: .95rem; }
+    .project .label { font-weight: 600; color: var(--ink); }
+    .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 14px; }
+    .tools li {
+      font-size: .78rem; font-weight: 500; color: var(--accent);
+      background: var(--cloud); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .project .btn { margin-top: auto; align-self: flex-start; }
+    .project.featured { border: 2px solid var(--accent); box-shadow: 0 10px 30px rgba(44, 62, 80, .14); }
+    .project.featured:hover { border-color: var(--ink); }
+    .featured-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 1;
+      background: var(--ink); color: #fff; font-size: .75rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(44, 62, 80, .25);
+    }
+
+    /* ---------- CERTIFICATIONS ---------- */
+    .certs-grid {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .cert { display: flex; flex-direction: column; overflow: hidden; }
+    .cert-thumb {
+      display: block; padding: 16px; overflow: hidden;
+      background: var(--cloud); border-bottom: 1px solid var(--border);
+    }
+    .cert-thumb img {
+      width: 100%; height: auto; aspect-ratio: 1.414 / 1;
+      object-fit: contain; border-radius: 6px;
+      transition: transform .6s var(--ease);
+    }
+    .cert:hover .cert-thumb img { transform: scale(1.03); }
+    .cert-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .cert h3 { font-size: 1.02rem; }
+    .cert .issuer { color: var(--accent); font-weight: 600; font-size: .9rem; margin: 0; }
+    .cert .date { color: var(--muted); font-size: .85rem; margin: 0; }
+    .cert .highlight { color: var(--body); font-size: .88rem; margin: 6px 0 0; }
+    .cert .verify {
+      margin-top: auto; padding-top: 14px;
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      font-weight: 600; font-size: .9rem; text-decoration: none; color: var(--accent);
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+      transition: background-size .3s var(--ease);
+    }
+    .cert .verify:hover { background-size: calc(100% - 21px) 1.5px; }
+    .cert .verify svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+
+    /* ---------- CONTACT FOOTER ---------- */
+    footer { background: var(--ink); color: var(--cloud); padding: 80px 0 32px; }
+    footer h2 { color: #fff; }
+    footer .section-head p { color: var(--silver); }
+    footer .eyebrow { color: var(--silver); }
+    footer .eyebrow::before { background: var(--gray); }
+    .contact-list {
+      list-style: none; padding: 0; margin: 0 0 56px;
+      display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .contact-list a {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 20px; border-radius: var(--radius);
+      background: var(--accent); border: 1px solid rgba(189, 195, 199, .18);
+      color: #fff; text-decoration: none;
+      transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+    }
+    .contact-list a:hover { background: #3B5268; border-color: rgba(189, 195, 199, .45); transform: translateY(-3px); }
+    .contact-list svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--silver); transition: color .25s var(--ease); }
+    .contact-list a:hover svg { color: #fff; }
+    .contact-list .c-label { display: block; font-size: .78rem; color: var(--silver); text-transform: uppercase; letter-spacing: .06em; }
+    .contact-list .c-value { display: block; font-weight: 500; word-break: break-word; }
+    .copyright {
+      border-top: 1px solid rgba(189, 195, 199, .2); padding-top: 24px;
+      font-size: .88rem; color: var(--silver); text-align: center;
+    }
+
+    /* ---------- SCROLL REVEAL (only when JS runs) ---------- */
+    .js .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .card:hover, .btn:hover, .contact-list a:hover { transform: none; }
+      .project:hover .project-img, .cert:hover .cert-thumb img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Jan Michael Villanueva</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="photo-wrap"><img class="hero-photo" src="profile.png" alt="Portrait of Jan Michael Villanueva" width="220" height="220"></div>
+        <div>
+          <span class="tag"><span class="dot" aria-hidden="true"></span>Based in the Philippines · Open to remote work</span>
+          <h1>Jan Michael Villanueva</h1>
+          <p class="role">IT Support Specialist</p>
+          <p class="intro">Recent IT graduate with hands-on helpdesk experience in troubleshooting, Active Directory, and end-user support.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              Contact me
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="alt" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Experience</span>
+          <h2>On-the-job training</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item card exp-card">
+            <div class="exp-top">
+              <div>
+                <h3>IT Support Intern (OJT)</h3>
+                <p class="exp-company">SD Solutions · Pasay City, Metro Manila · Remote</p>
+              </div>
+              <span class="exp-dates">January 2026 – May 2026</span>
+            </div>
+            <ul>
+              <li>Monitored and managed daily support tickets across client systems, tracking updates and escalating unresolved issues.</li>
+              <li>Tracked backup completion status and server storage capacity for multiple client environments, flagging early warning signs of failure to prevent potential downtime and data loss.</li>
+              <li>Handled IT account lifecycle tasks — email provisioning/deprovisioning, password resets, and device onboarding — keeping end-user access secure and uninterrupted.</li>
+              <li>Provided remote technical support by identifying the root causes of client software errors and implementing fixes.</li>
+            </ul>
+            <ul class="tools exp-tools" aria-label="Tools used">
+              <li>Jira</li><li>Google Workspace</li><li>ThreatDown EDR</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Projects</span>
+          <h2>Hands-on work</h2>
+          <p>Practical projects that mirror real helpdesk tasks — documentation, directory services, and problem solving.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- a) FEATURED -->
+          <article class="card project featured">
+            <span class="featured-badge">Featured</span>
+            <div class="project-media"><img class="project-img" src="projects-img/KB.png" alt="Screenshot of the IT Support Knowledge Base showing troubleshooting article cards for networking, printers, and Outlook issues" loading="lazy" width="1179" height="566" style="object-position: left top;"></div>
+            <div class="project-body">
+              <h3>KB IT Support Website</h3>
+              <p><span class="label">Problem:</span> End users and new techs need fast, consistent answers to common IT issues.</p>
+              <ul class="tools" aria-label="Tools used">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <p><span class="label">Result:</span> 13 step-by-step troubleshooting guides plus worked tickets, searchable by symptom or error code.</p>
+              <a class="btn btn-primary btn-sm" href="KB%20Portfolio/index.html">
+                View live site
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- b) AD LAB -->
+          <article class="card project">
+            <div class="project-media"><img class="project-img" src="projects-img/AD.jpeg" alt="Windows Active Directory logo" loading="lazy" width="1280" height="800" style="object-fit: contain; background: #fff;"></div>
+            <div class="project-body">
+              <h3>Active Directory Home Lab</h3>
+              <p><span class="label">Problem:</span> Needed a safe environment to practice real helpdesk tasks on a Windows domain.</p>
+              <ul class="tools" aria-label="Tools used">
+                <li>Windows Server</li><li>Active Directory</li><li>Group Policy</li><li>VMWare</li>
+              </ul>
+              <p><span class="label">Result:</span> Working domain with users/OUs, GPOs, password resets, and a domain-joined Windows client.</p>
+            </div>
+          </article>
+
+          <!-- c) THESIS -->
+          <article class="card project">
+            <div class="project-media"><img class="project-img" src="projects-img/chatbot.png" alt="Navibot enrollment assistant chat window greeting a student and offering help with enrollment, schedules, and requirements" loading="lazy" width="414" height="280"></div>
+            <div class="project-body">
+              <h3>Thesis: NaviBot — AI Enrollment Assistant</h3>
+              <p><span class="label">Problem:</span> During peak enrollment, staff couldn't answer every student question online, so students queued on campus for simple answers.</p>
+              <p><span class="label">My role:</span> Team Lead of a 7-member team — coordinated milestones and task delegation to deliver on time.</p>
+              <ul class="tools" aria-label="Tools used">
+                <li>Python</li><li>Flask</li><li>Hugging Face (BART)</li><li>Gunicorn</li><li>Ubuntu Server</li>
+              </ul>
+              <p><span class="label">Result:</span> Chatbot trained on 1,456 Q&amp;A pairs (BERTScore F1 0.73), deployed on an Ubuntu Server VM; approved by the panel in Feb 2025.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section class="alt" id="certifications">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Certifications</span>
+          <h2>Certifications &amp; achievements</h2>
+          <p>Click any certificate to see it full size.</p>
+        </div>
+        <div class="certs-grid">
+          <!-- ISC2 CC -->
+          <article class="card cert">
+            <a class="cert-thumb" href="certs/ISC2.jpg" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="certs/ISC2.jpg" alt="" loading="lazy" width="1294" height="975">
+            </a>
+            <div class="cert-body">
+              <h3>Certified in Cybersecurity (CC)</h3>
+              <p class="issuer">ISC2</p>
+              <p class="date">Issued October 2024</p>
+              <a class="verify" href="certs/ISC2.jpg" target="_blank" rel="noopener">View certificate<span class="sr-only">: ISC2 Certified in Cybersecurity</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- TryHackMe SOC L1 -->
+          <article class="card cert">
+            <a class="cert-thumb" href="certs/THM-SOC1.png" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="certs/THM-SOC1.png" alt="" loading="lazy" width="1122" height="794">
+            </a>
+            <div class="cert-body">
+              <h3>SOC Level 1 Learning Path</h3>
+              <p class="issuer">TryHackMe</p>
+              <p class="date">Completed December 2025 · 65+ hours</p>
+              <a class="verify" href="https://tryhackme.com/certificate/THM-DELQ8LUSWN" target="_blank" rel="noopener">Verify<span class="sr-only"> TryHackMe SOC Level 1</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Red Team Leaders CCEP -->
+          <article class="card cert">
+            <a class="cert-thumb" href="certs/CCEP.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="certs/CCEP.png" alt="" loading="lazy" width="1188" height="918">
+            </a>
+            <div class="cert-body">
+              <h3>Certified Cybersecurity Educator Professional (CCEP)</h3>
+              <p class="issuer">Red Team Leaders</p>
+              <p class="date">Issued January 2026</p>
+              <a class="verify" href="https://courses.redteamleaders.com/exam-completion/d40a8344706ab818" target="_blank" rel="noopener">Verify<span class="sr-only"> CCEP certificate</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Hack & Fix CPPS -->
+          <article class="card cert">
+            <a class="cert-thumb" href="certs/CCPS.jpg" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="certs/CCPS.jpg" alt="" loading="lazy" width="1240" height="880">
+            </a>
+            <div class="cert-body">
+              <h3>Certified Phishing Prevention Specialist (CPPS)</h3>
+              <p class="issuer">Hack &amp; Fix Academy</p>
+              <p class="date">Issued January 2026</p>
+              <a class="verify" href="certs/CCPS.jpg" target="_blank" rel="noopener">View certificate<span class="sr-only">: CPPS</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- HTB Cyber Apocalypse -->
+          <article class="card cert">
+            <a class="cert-thumb" href="certs/Certificate-dd0x200-1.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="certs/HTB-Cyber-Apocalypse-2026.jpg" alt="" loading="lazy" width="1000" height="707">
+            </a>
+            <div class="cert-body">
+              <h3>Cyber Apocalypse CTF 2026</h3>
+              <p class="issuer">Hack The Box</p>
+              <p class="date">July 2026</p>
+              <p class="highlight">Team ranked <strong>26th of 6,744</strong> · solved 136/136 challenges</p>
+              <a class="verify" href="certs/Certificate-dd0x200-1.pdf" target="_blank" rel="noopener">View certificate<span class="sr-only">: Cyber Apocalypse CTF 2026</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- HTB Global Cyber Skills Benchmark -->
+          <article class="card cert">
+            <a class="cert-thumb" href="certs/Certificate-dd0x200.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="certs/HTB-Global-Cyber-Skills-2026.jpg" alt="" loading="lazy" width="1000" height="707">
+            </a>
+            <div class="cert-body">
+              <h3>Global Cyber Skills Benchmark 2026</h3>
+              <p class="issuer">Hack The Box</p>
+              <p class="date">May 2026</p>
+              <p class="highlight">Team ranked <strong>63rd of 589</strong> · solved 112/126 challenges</p>
+              <a class="verify" href="certs/Certificate-dd0x200.pdf" target="_blank" rel="noopener">View certificate<span class="sr-only">: Global Cyber Skills Benchmark 2026</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CONTACT FOOTER ================= -->
+  <footer id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>Let's work together</h2>
+        <p>Open to remote IT Support / Helpdesk roles. Available for US business hours.</p>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <a href="mailto:villanuevajm214@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span><span class="c-label">Email</span><span class="c-value">villanuevajm214@gmail.com</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/jan-michael-villanueva" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            <span><span class="c-label">LinkedIn</span><span class="c-value">in/jan-michael-villanueva</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/jaeyem" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+            <span><span class="c-label">GitHub</span><span class="c-value">github.com/jaeyem</span></span>
+          </a>
+        </li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> Jan Michael Villanueva</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-links');
+      function setOpen(open) {
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    // Navbar shadow on scroll + highlight the section currently in view
+    (function () {
+      var nav = document.querySelector('.nav');
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var y = window.scrollY;
+        nav.classList.toggle('scrolled', y > 8);
+        var current = -1;
+        var atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections.length - 1;
+        else sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 140) current = i; });
+        links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    // Gentle fade-up as content scrolls into view
+    (function () {
+      var els = document.querySelectorAll('.hero-inner > *, .section-head, .timeline-item, .project, .cert, .contact-list li');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return; // content simply shows
+      Array.prototype.forEach.call(els, function (el) {
+        var siblings = el.parentElement.children;
+        var i = Array.prototype.indexOf.call(siblings, el);
+        el.style.setProperty('--d', (i % 3) * 90 + 'ms');   // small stagger within each row
+        el.classList.add('reveal');
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          el.classList.add('in');
+          io.unobserve(el);
+          // hand control back to the normal hover styles once the fade finishes
+          setTimeout(function () {
+            el.classList.remove('reveal', 'in');
+            el.style.removeProperty('--d');
+          }, 1000);
+        });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+      Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
